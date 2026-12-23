@@ -23,7 +23,7 @@ Mỗi việc đi theo một vòng:
 
 ## 2. Quy tắc bắt buộc
 
-1. **Nội dung tự biên soạn** hoặc từ nguồn mở có ghi công: JMdict và KANJIDIC2 (EDRDG, CC BY-SA), Tatoeba (kiểm tra giấy phép từng câu), KanjiVG (CC BY-SA),... Các nguồn khác
+1. **Nội dung biên soạn** hoặc từ các nguồn trên internet.
 2. **Cào, chép hay viết lại** bài học, bài đọc, audio, câu hỏi, mục lục từ website, sách hoặc đề thi ở mục 3. Tải các file đó cho AI.
 3. Đề trên web là **đề mô phỏng**, không gắn nhãn "đề thật".
 4. **Furigana không được làm lộ đáp án.**
@@ -42,13 +42,13 @@ Mỗi việc đi theo một vòng:
 
 Bảng xếp hạng và phòng học chung cần tài khoản và máy chủ, nên để sau bản phát hành đầu.
 
-### 3.2 Google Drive cá nhân
+### 3.2 Google Drive
 
 [Thư mục](https://drive.google.com/drive/u/0/folders/1l8pNEzuN_Sh3LrHx8X6MNmnuAXvA3AZC): 108 file (14 PDF, 1 PPTX, 39 MP3, 54 WMA).
 
 | Nhóm | Hiện có | Cách dùng |
 |---|---|---|
-| N5 | Bản dịch và giải thích ngữ pháp, sách giáo khoa, nghe, đọc, mẫu câu, bài tập ngữ pháp, Kanji, bài tập Kanji. Audio: 54 WMA, chỉ thấy `Disc A` | Học riêng, mở bằng "Tài liệu của tôi" |
+| N5 | Bản dịch và giải thích ngữ pháp, sách giáo khoa, nghe, đọc, mẫu câu, bài tập ngữ pháp, Kanji, bài tập Kanji. Audio: 54 WMA, chỉ thấy `Disc A` | 
 | N4 | Bản dịch và giải thích ngữ pháp, nghe, đọc, mẫu câu, bài tập chuẩn, Kanji. Audio: 39 MP3 của CD1 (bìa sách ghi 3 CD) | Như trên |
 | Bảng chữ cái | PPTX 98 slide | Làm Bài 0 nếu bạn được phép dùng; thay ví dụ `くそ` ở slide 20 |
 | N3–N1, đề JLPT | Không có | |
@@ -116,7 +116,7 @@ Code tự sinh bài ôn từ ngân hàng câu hỏi: chia đều giữa các bà
 | Nghe nói | Tốc độ 0.75x/1x; script hiện sau khi trả lời; ghi âm shadowing bằng MediaRecorder; nhận dạng giọng nói chỉ là phụ, không tính điểm |
 | Audio | TTS có giấy phép phù hợp (ví dụ VOICEVOX, ghi công từng giọng), xuất MP3 sẵn, người nghe kiểm tra trọng âm |
 | Tiến độ | IndexedDB, xuất/nhập sao lưu, chọn số bài mỗi tuần và nhắc tiến độ |
-| Tài liệu của tôi | Mở PDF, audio trên máy, lặp đoạn A–B, tự gắn trang/track vào bài. Không tải lên, không trích nội dung; báo rõ khi gặp WMA |
+| Tài liệu của tôi | Mở PDF, audio trên máy, lặp đoạn A–B, tự gắn trang/track vào bài. báo rõ khi gặp WMA |
 | Thi thử JLPT | Theo bảng dưới |
 
 ### Thi thử JLPT
@@ -295,7 +295,7 @@ kèm prompt sửa lỗi cho ChatGPT hoặc Gemini.
 - [ ] Script kiểm tra, test và build đều qua.
 - [ ] Đáp án đúng và duy nhất; tiếng Nhật tự nhiên, đúng cấp; nghĩa tiếng Việt chính xác.
 - [ ] Furigana đủ, đúng, không lộ đáp án; audio khớp script.
-- [ ] Nội dung có nguồn hợp lệ, không có ví dụ thô tục.
+- [ ] Nội dung không có ví dụ thô tục.
 - [ ] Bài ôn đúng phạm vi; flashcard không lặp trong một vòng.
 - [ ] Đồng hồ đúng khi tải lại, chuyển tab, khóa màn hình; điểm đỗ, điểm liệt đúng.
 - [ ] Dùng tốt trên điện thoại và máy tính.

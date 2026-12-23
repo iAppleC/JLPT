@@ -165,7 +165,8 @@ Từ vựng:
     "vi": "Tôi là sinh viên."
   },
   "audio": "/audio/n5/l01/v001.mp3",
-  "source": "original",
+  "source": "extracted",
+  "sourceRef": "Minna no Nihongo I - Bài 1",
   "status": "draft"
 }
 ```
@@ -178,20 +179,23 @@ Câu hỏi:
   "skill": "grammar",
   "type": "single_choice",
   "pool": "practice",
-  "prompt": [{"t": "私", "r": "わたし"}, {"t": "（　）"}, {"t": "学生", "r": "がくせい"}, {"t": "です。"}],
+  "prompt": [{"t": "私", "r": "わたし"}, {"t": "（ ）"}, {"t": "学生", "r": "がくせい"}, {"t": "です。"}],
   "choices": [[{"t": "は"}], [{"t": "を"}], [{"t": "で"}], [{"t": "へ"}]],
   "answer": 0,
   "explanation": "は đánh dấu chủ đề của câu.",
-  "source": "original",
+  "source": "rewritten",
+  "sourceRef": "Minna no Nihongo I - Bài 1",
   "status": "draft"
 }
 ```
 
 - `pool`: `practice` hoặc `review`.
+- `source`: `original` (tự biên soạn), `rewritten` (viết lại từ tài liệu hoặc nguồn internet), hoặc `extracted` (cào, chép, trích từ website, sách, đề thi hoặc file ở mục 3).
+- `sourceRef`: tên sách/bài, tên file, URL website hoặc đề thi nguồn; tùy chọn khi `source` là `original`, bắt buộc khi `source` là `rewritten` hoặc `extracted`.
 - `status`: `draft` → `cross_checked` → `approved`. Web chỉ phát hành `approved`.
 - `needsCheck: true` đánh dấu chỗ AI không chắc.
 
-`validate-content.ts` tự bắt: sai schema, trùng id, thiếu số lượng, Hán tự thiếu cách đọc, đáp án ngoài phạm vi, vị trí đáp án đúng bị lệch, thiếu file audio. Nhờ vậy AI kiểm tra chéo chỉ cần tập trung vào tiếng Nhật, nghĩa và logic.
+`validate-content.ts` tự bắt: sai schema, trùng id, thiếu số lượng, Hán tự thiếu cách đọc, đáp án ngoài phạm vi, vị trí đáp án đúng bị lệch, thiếu file audio, thiếu `sourceRef` khi `source` khác `original`. Nhờ vậy AI kiểm tra chéo chỉ cần tập trung vào tiếng Nhật, nghĩa và logic.
 
 ## 7. Phân công theo giai đoạn
 
@@ -257,7 +261,7 @@ Kiểm tra chéo: ChatGPT giải thử mọi câu hỏi của Gemini trước kh
 
 ## 8. Prompt
 
-Luôn đính kèm README.md bản mới nhất. Mỗi lượt chỉ giao một mã việc.
+Luôn đính kèm README.md bản mới nhất và các file/tài liệu nguồn liên quan ở mục 3 (nếu có). Mỗi lượt chỉ giao một mã việc.
 
 **Giao việc cho ChatGPT**
 ```
@@ -270,15 +274,16 @@ việc còn thiếu. Không nói đã chạy nếu chưa chạy.
 **Giao việc cho Gemini**
 ```
 Bạn là người biên soạn của dự án trong README.md. Làm việc [mã], phạm vi [cấp, bài].
-Tự biên soạn theo mục 2. Trả JSON đúng mục 6, đủ số lượng mục 4, status "draft"
-(riêng giáo án thì trả bảng). Chỉ dùng kiến thức đã học tới bài này, ngoại lệ phải ghi chú.
-Mỗi câu một đáp án đúng, giải thích bằng tiếng Việt. Nếu không đủ trong một lượt,
+Thực hiện theo mục 2: khai thác, cào, chép hoặc viết lại từ tài liệu/file đính kèm (mục 3)
+và nguồn internet; tự biên soạn bổ sung nếu thiếu. Trả JSON đúng mục 6 (ghi đủ source và sourceRef),
+đủ số lượng mục 4, status "draft" (riêng giáo án thì trả bảng). Chỉ dùng kiến thức đã học tới bài này,
+ngoại lệ phải ghi chú. Mỗi câu một đáp án đúng, giải thích bằng tiếng Việt. Nếu không đủ trong một lượt,
 dừng ở mục hoàn chỉnh và ghi còn thiếu gì.
 ```
 
 **Kiểm tra chéo**
 ```
-Kiểm tra sản phẩm đính kèm theo README.md. Giải câu hỏi trước khi xem đáp án.
+Kiểm tra sản phẩm đính kèm theo README.md (và tài liệu nguồn nếu có). Giải câu hỏi trước khi xem đáp án.
 Trả bảng: id/file | lỗi | nặng/vừa/nhẹ | cách sửa.
 ```
 
@@ -288,7 +293,7 @@ Duyệt giai đoạn [P?] theo mục 7 và 9 của README.md. Kết luận ĐẠ
 kèm prompt sửa lỗi cho ChatGPT hoặc Gemini.
 ```
 
-**Lượt đầu tiên:** giao P0-C1 cho ChatGPT và P0-G1 cho Gemini.
+**Lượt đầu tiên:** giao P0-C1 cho ChatGPT và P0-G1 cho Gemini (kèm file nguồn N5 ở mục 3 nếu có).
 
 ## 9. Checklist duyệt
 

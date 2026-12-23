@@ -32,7 +32,6 @@ Mỗi việc đi theo một vòng:
 
 ## 3. Tài liệu tham khảo
 
-Dùng để **định hướng tính năng** và để **người học tự học song song**, không phải nguồn dữ liệu cho web.
 
 ### 3.1 Website (khảo sát cấu trúc ngày 23/12/2026)
 

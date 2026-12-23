@@ -21,15 +21,15 @@ ChatGPT kiểm tra chéo nội dung của Gemini, Gemini kiểm tra chéo code c
 
 Đây là khảo sát **cấu trúc và tính năng**, chưa phải thu thập toàn bộ nội dung bài học.
 
-## 1. Quy tắc
+## 1. Quy tắc(bắt buộc với cả ba AI)
 
-- Cào, chép bài học, bài đọc, audio hay đề thi từ hai website trên. 
-- Lấy toàn bộ Minna no Nihongo, Shinkanzen, Somatome, Mimikara và đề JLPT thật 
+- cào, chép bài học, bài đọc, audio hay đề thi từ hai website trên. 
+- Lấy dữ liệu: Minna no Nihongo, Shinkanzen, Somatome, Mimikara và đề JLPT thật 
 - Nội dung của web là **tự biên soạn** hoặc lấy từ nguồn mở, có ghi công:
   - JMdict, KANJIDIC2 (EDRDG, CC BY-SA)
   - Tatoeba (câu ví dụ, giấy phép CC, kiểm tra theo từng câu)
   - KanjiVG (thứ tự nét, CC BY-SA)
-- "Đề JLPT" trong web là **đề mô phỏng tự soạn đúng định dạng**, kèm đường dẫn tới đề mẫu chính thức. Không gắn nhãn "đề thật".
+
 
 ## 2. Cấu trúc giáo án
 
@@ -204,7 +204,7 @@ Không tự nhận đã chạy thử nếu chưa chạy.
 Bạn là người biên soạn nội dung của dự án trong README.md đính kèm. Đọc toàn bộ trước.
 Nhiệm vụ lần này: [cấp, bài, mục].
 Yêu cầu:
-- Tự biên soạn từ giáo trình, website hay đề thi có sẵn (mục 1).
+- Tự biên soạn chép từ giáo trình, website hay đề thi có sẵn (mục 1).
 - Trả JSON đúng schema mục 6, status = "draft".
 - Chỉ dùng từ và ngữ pháp đã học tới bài này, ngoại lệ phải ghi chú.
 - Mỗi câu hỏi đúng một đáp án; giải thích bằng tiếng Việt.
@@ -235,7 +235,7 @@ Mỗi cuộc trò chuyện mới, hãy đính kèm lại README.md. Lưu kết q
 - [ ] Không có từ ví dụ thô tục hoặc không phù hợp.
 - [ ] Tiếng Nhật tự nhiên, đúng cấp; nghĩa tiếng Việt chính xác.
 - [ ] Không còn Hán tự thiếu cách đọc; furigana không lộ đáp án.
-- [ ] Đủ số lượng mỗi bài
+- [ ] Đủ số lượng mỗi bài.
 - [ ] Audio khớp script, đọc đúng.
 
 **Chức năng**
@@ -273,13 +273,10 @@ Lỗi **nặng** (sai đáp án, mất tiến độ, sai đồng hồ) phải b�
 
 Thư mục **không có** tài liệu N3, N2, N1 và không có đề JLPT.
 
-### Quyền sử dụng
-
-
 
 ---
 
-## 10. Tính năng "Tài liệu của tôi" (dùng riêng trên máy)
+## 10. Tính năng "Tài liệu của tôi" 
 
 - Trình đọc PDF (PDF.js) đặt cạnh trình phát audio: tốc độ 0.75x/1x, lặp đoạn A–B.
 - Người học tự gắn số trang và track vào từng bài để mở nhanh.
@@ -339,3 +336,87 @@ Làm G01 cho N5 trước (25 bài) theo README.md (prompt 8.2). Trả bảng:
 số bài | chủ đề | từ mới | mẫu ngữ pháp. Tự xây thứ tự bài,
 không sao chép mục lục giáo trình nào. Riêng G01 trả bảng, chưa cần JSON.
 ```
+
+---
+
+## 12. Sách tham khảo N5 → N1
+
+
+### N5
+
+| Kỹ năng | Sách | Ghi chú |
+|---|---|---|
+| Giáo trình chính | Minna no Nihongo I | |
+| Ngữ pháp, bài tập | Mondaishuu, TRY! N5, Nihongo 500 Mon (N4–N5) | Làm quen dạng câu |
+| Kanji | Kanji Look and Learn (kèm workbook), Kanji Master N5, Nihongo Challenge Kanji | |
+| Nghe, đọc | Choukai Tasuku (25 bài nghe), sách đọc Topic 25 bài | |
+| Tổng hợp, luyện đề | Tanki Master Drill N5, Zettai Goukaku N5, JLPT Koushiki Mondaishuu N5 | Dùng giai đoạn nước rút |
+
+Thời gian tham khảo cho N5: khoảng 3–4 tháng nếu học đều.
+
+### N4
+
+| Kỹ năng | Sách | Điểm mạnh |
+|---|---|---|
+| Giáo trình chính | Minna no Nihongo II | |
+| Ngữ pháp, tổng hợp | Sou-matome N4 (bản mới) | Chia tuần/ngày, gọn, có minh họa |
+| | Speed Master N4 (ngữ pháp) | Mẫu câu ngắn gọn, bài tập sát dạng đề |
+| | TRY! N4, Shin Kanzen Master N4 | Bổ trợ ngữ cảnh hoặc đào sâu |
+| Từ vựng, Kanji | Sou-matome N4 (Từ vựng, Hán tự), Basic Kanji Book, Kanji Look and Learn (N4–N5), bảng tổng hợp N4 | |
+| Nghe hiểu | Mimikara Oboeru N4, Mainichi no Kikitori 50 Nichi | |
+| Luyện đề | 500 câu hỏi N4, Gokaku Dekiru N4, Gokaku Kanzen Moshi N4, đề các năm | Tổng duyệt |
+
+### N3
+
+| Kỹ năng | Sách | Điểm mạnh |
+|---|---|---|
+| Ngữ pháp | Shin Kanzen Master N3 Bunpou | Chi tiết, phân biệt sắc thái sâu |
+| | Sou-matome N3 Bunpou | Chia theo tuần, dễ bám |
+| | TRY! N3 | Học qua hội thoại, bài đọc |
+| Từ vựng | Mimikara Oboeru Goi N3 | Gắn với âm thanh, dễ nhớ |
+| | Shin Kanzen Goi, Speed Master | Lựa chọn thay thế |
+| Kanji | Sou-matome N3 Kanji, Kanji Look and Learn | Có thể học gộp với từ vựng |
+| Đọc hiểu | Shin Kanzen Dokkai, Speed Master Dokkai, N3 Dokkai Mondai 55+ | |
+| Nghe hiểu | Mimikara Oboeru Choukai N3, Shin Kanzen Choukai | |
+| Luyện đề | Goukaku Dekiru N3, Zettai Goukaku, Moshi Taisaku | |
+
+### N2
+
+| Mục đích | Sách |
+|---|---|
+| Ngữ pháp và đọc hiểu chuyên sâu | Shin Kanzen Master N2 |
+| Ôn có lộ trình, nhẹ đầu | Sou-matome N2 |
+| Ngữ pháp qua ngữ cảnh, hội thoại | TRY! N2 |
+| Từ vựng và nghe kèm ví dụ | Mimikara Oboeru N2 |
+| Từ vựng theo chủ đề, Kanji | Kanji Master N2, Speed Master, bộ Tango / Goi |
+| Luyện đề, căn giờ | 500 câu hỏi, Gokaku Dekiru N2, Supa Moshiki N2, đề các năm |
+
+### N1
+
+| Nhóm | Sách | Điểm mạnh |
+|---|---|---|
+| Cốt lõi | Shin Kanzen Master N1 | Giải thích sâu, sát đề; mạnh ngữ pháp, đọc hiểu, Kanji |
+| | [Nihongo Sou-matome N1](https://unojapano.com/somatome-n1-fullset/) | Chia theo tuần/ngày, rà soát nhanh |
+| | [Mimikara Oboeru N1](https://vnjpbook.com/bo-mimikara-oboeru-n1-ban-dich-tieng-viet-kem-cd-bo-mimikara-n1-ban-dich-tieng-viet/) | Từ vựng, ngữ pháp gắn với âm thanh |
+| | Nihongo Tango N1 | Từ vựng theo cấp độ (khoảng 3.000 từ, số liệu tổng hợp) |
+| | 生きた素材で学ぶ 新・中級から上級への日本語 | Học qua tư liệu thực tế (theo tên sách) |
+| Bổ trợ | TRY! N1, Speed Master | Ôn nhanh mẫu câu, chiến thuật, căn giờ |
+| | Power Drill, Drill & Drill N1 | Luyện trắc nghiệm theo dạng, nhận diện bẫy |
+| | Đề thi các năm | Tốc độ và độ ổn định ở giai đoạn cuối |
+
+Ghi chú:
+- Giáo án 25 bài N5 và 25 bài N4 của web tự sắp xếp, không sao theo thứ tự bài của Minna no Nihongo I, II.
+- Đường dẫn do chủ dự án cung cấp, chưa được kiểm tra. Khi mua, chọn bản chính hãng của nhà xuất bản.
+- "Đề các năm" trôi nổi trên mạng thường không phải bản phát hành chính thức. Ưu tiên sách đề chính thức (公式問題集).
+
+## 13. Yêu cầu thiết kế bổ sung (ưu tiên N3–N1)
+
+| Yêu cầu | Cách làm trên web (nội dung tự biên soạn) | Người làm |
+|---|---|---|
+| Phân biệt sắc thái ngữ pháp | Mỗi mẫu có khối "So sánh với mẫu gần nghĩa" và 2 câu hỏi phân biệt | G09, C04 |
+| Học ngữ pháp qua ngữ cảnh | Mỗi bài có 1 hội thoại hoặc đoạn văn dùng các mẫu của bài | G09 |
+| Từ vựng gắn âm thanh | Audio cho từ và câu ví dụ; chế độ flashcard nghe rồi đoán nghĩa | G09, C05 |
+| Kanji gộp vào từ vựng | Chạm vào Hán tự để xem âm on/kun, Hán Việt, thứ tự nét | G09, C04 |
+| Luyện theo dạng bài | Lọc câu hỏi theo dạng, giải thích vì sao từng đáp án sai | G09, C04 |
+| Căn thời gian | Chế độ luyện tính giờ từng phần, báo thời gian mỗi câu | C08 |
+| Lịch học theo tuần | Người học chọn số bài mỗi tuần, web nhắc tiến độ | C09 |

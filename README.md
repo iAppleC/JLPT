@@ -23,8 +23,8 @@ Mỗi việc đi theo một vòng:
 
 ## 2. Quy tắc bắt buộc
 
-1. **Nội dung biên soạn** hoặc từ các nguồn trên internet.
-2. **Cào, chép hay viết lại** bài học, bài đọc, audio, câu hỏi, mục lục từ website, sách hoặc đề thi ở mục 3. Tải các file đó cho AI.
+1. **Nội dung biên soạn.** Website và sách ở mục 3
+2. **Cào, chép hay viết lại** bài học, bài đọc, audio, câu hỏi, mục lục từ website, sách hoặc đề thi.
 3. Đề trên web là **đề mô phỏng**, không gắn nhãn "đề thật".
 4. **Furigana không được làm lộ đáp án.**
 5. Phân cấp từ vựng, ngữ pháp N5–N1 là ước lượng (JLPT không công bố danh sách chính thức), phải ghi rõ trên web.
@@ -85,9 +85,9 @@ Giáo án do dự án tự sắp xếp. **Bài 0** là bảng chữ cái, không
 
 | Mục | Nội dung | Luyện tại bài | Dự phòng cho ôn tập |
 |---|---|---|---|
-| Từ vựng | Từ, cách đọc, Hán Việt, nghĩa, loại từ, ví dụ, audio | 20 câu | 8 câu |
-| Ngữ pháp | Công thức, giải thích, lưu ý, 3 ví dụ và 3 câu kiểm tra nhanh cho mỗi mẫu | 15 câu | 6 câu |
-| Nghe nói | 1 hội thoại shadowing, 3 đề nói, script và giải thích | 6 câu nghe | 3 câu |
+| Từ vựng | Từ, cách đọc, Hán Việt, nghĩa, loại từ, ví dụ, audio | 20 câu | 10 câu |
+| Ngữ pháp | Công thức, giải thích, lưu ý, 3 ví dụ và 3 câu kiểm tra nhanh cho mỗi mẫu | 15 câu | 8 câu |
+| Nghe nói | 1 hội thoại shadowing, 3 đề nói, script và giải thích | 6 câu nghe | 4 câu |
 | Đọc hiểu | Bản dịch và giải thích ẩn, mỗi bài đọc 3 câu hỏi | 2 bài đọc | 1 bài đọc |
 
 Từ N3 trở lên, thêm: so sánh mẫu gần nghĩa (kèm 2 câu phân biệt), và một hội thoại hoặc đoạn văn dùng các mẫu của bài.
@@ -189,13 +189,68 @@ Câu hỏi:
 }
 ```
 
+`Text` là mảng `{t, r?}`. Mọi bản ghi có `source`, `sourceRef`, `status`, `needsCheck` (tùy chọn) theo quy định bên dưới. Câu hỏi có thêm hai trường tùy chọn: `passageId` (đọc hiểu) và `audio` (nghe).
+
+Ngữ pháp (`grammar.json`): `examples` đủ 3 câu, `quickCheck` đủ 3 id; từ N3, `compareWith` chứa id mẫu gần nghĩa.
+
+```
+{
+  "id": "n5-l01-g001",
+  "pattern": "N1 は N2 です",
+  "structure": "Danh từ 1 + は + Danh từ 2 + です",
+  "explanation": "Dùng để giới thiệu hoặc khẳng định.",
+  "notes": ["は làm trợ từ đọc là わ."],
+  "examples": [{"ja": Text, "vi": "..."}],
+  "quickCheck": ["n5-l01-g-q001", "n5-l01-g-q002", "n5-l01-g-q003"],
+  "compareWith": [],
+  "source": "extracted",
+  "sourceRef": "Minna no Nihongo I - Bài 1",
+  "status": "draft"
+}
+```
+
+Nghe nói (`listening.json`):
+
+```
+{
+  "dialogues": [{"id": "n5-l01-d001", "lines": [{"speaker": "A", "ja": Text, "vi": "..."}], "audio": "/audio/n5/l01/d001.mp3", "source": "original", "status": "draft"}],
+  "speakingPrompts": [{"id": "n5-l01-s001", "prompt": "...", "sample": Text, "source": "extracted", "sourceRef": "Minna no Nihongo I - Bài 1", "status": "draft"}],
+  "questions": []
+}
+```
+
+Đọc hiểu (`reading.json`): mỗi bài đọc có 3 câu hỏi.
+
+```
+{
+  "passages": [{"id": "n5-l01-r001", "pool": "practice", "text": Text, "translation": "...", "questionIds": [], "source": "extracted","sourceRef": "Minna no Nihongo I - Bài 1", "status": "draft"}],
+  "questions": []
+}
+```
+
+Đề thi (`exam-01.json`):
+
+```
+{
+  "id": "n5-exam-01",
+  "level": "n5",
+  "sections": [{"name": "vocabulary", "minutes": 20, "questionIds": []}],
+  "questions": [],
+  "source": "extracted",
+  "sourceRef": "Minna no Nihongo I - Bài 1",
+  "status": "draft"
+}
+```
+
+`vocab.json` và `grammar.json` là mảng chứa bản ghi từ/mẫu cùng các câu hỏi của mục đó.
+
 - `pool`: `practice` hoặc `review`.
 - `source`: `original` (tự biên soạn), `rewritten` (viết lại từ tài liệu hoặc nguồn internet), hoặc `extracted` (cào, chép, trích từ website, sách, đề thi hoặc file ở mục 3).
 - `sourceRef`: tên sách/bài, tên file, URL website hoặc đề thi nguồn; tùy chọn khi `source` là `original`, bắt buộc khi `source` là `rewritten` hoặc `extracted`.
 - `status`: `draft` → `cross_checked` → `approved`. Web chỉ phát hành `approved`.
 - `needsCheck: true` đánh dấu chỗ AI không chắc.
 
-`validate-content.ts` tự bắt: sai schema, trùng id, thiếu số lượng, Hán tự thiếu cách đọc, đáp án ngoài phạm vi, vị trí đáp án đúng bị lệch, thiếu file audio, thiếu `sourceRef` khi `source` khác `original`. Nhờ vậy AI kiểm tra chéo chỉ cần tập trung vào tiếng Nhật, nghĩa và logic.
+`validate-content.ts` tự bắt: sai schema, trùng id, thiếu số lượng, Hán tự thiếu cách đọc, đáp án ngoài phạm vi, vị trí đáp án đúng bị lệch, thiếu file audio, bài thiếu một trong 4 tệp (khi `--release`), thiếu `sourceRef` khi `source` khác `original`. Nhờ vậy AI kiểm tra chéo chỉ cần tập trung vào tiếng Nhật, nghĩa và logic.
 
 ## 7. Phân công theo giai đoạn
 
@@ -261,7 +316,7 @@ Kiểm tra chéo: ChatGPT giải thử mọi câu hỏi của Gemini trước kh
 
 ## 8. Prompt
 
-Luôn đính kèm README.md bản mới nhất và các file/tài liệu nguồn liên quan ở mục 3 (nếu có). Mỗi lượt chỉ giao một mã việc.
+Luôn đính kèm README.md bản mới nhất và tài liệu nguồn được phép dùng (nếu có). Mỗi lượt chỉ giao một mã việc.
 
 **Giao việc cho ChatGPT**
 ```
@@ -274,8 +329,8 @@ việc còn thiếu. Không nói đã chạy nếu chưa chạy.
 **Giao việc cho Gemini**
 ```
 Bạn là người biên soạn của dự án trong README.md. Làm việc [mã], phạm vi [cấp, bài].
-Thực hiện theo mục 2: khai thác, cào, chép hoặc viết lại từ tài liệu/file đính kèm (mục 3)
-và nguồn internet; tự biên soạn bổ sung nếu thiếu. Trả JSON đúng mục 6 (ghi đủ source và sourceRef),
+Thực hiện theo mục 2: biên soạn chép hay viết lại từ các nguồn
+mục lục hoặc danh sách từ của giáo trình làm khung. Trả JSON đúng mục 6 (ghi đủ source và sourceRef),
 đủ số lượng mục 4, status "draft" (riêng giáo án thì trả bảng). Chỉ dùng kiến thức đã học tới bài này,
 ngoại lệ phải ghi chú. Mỗi câu một đáp án đúng, giải thích bằng tiếng Việt. Nếu không đủ trong một lượt,
 dừng ở mục hoàn chỉnh và ghi còn thiếu gì.
@@ -293,7 +348,7 @@ Duyệt giai đoạn [P?] theo mục 7 và 9 của README.md. Kết luận ĐẠ
 kèm prompt sửa lỗi cho ChatGPT hoặc Gemini.
 ```
 
-**Lượt đầu tiên:** giao P0-C1 cho ChatGPT và P0-G1 cho Gemini (kèm file nguồn N5 ở mục 3 nếu có).
+**Lượt đầu tiên:** yêu cầu ChatGPT cập nhật P0-C2 theo README này và Gemini làm lại P0-G1.
 
 ## 9. Checklist duyệt
 
